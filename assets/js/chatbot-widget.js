@@ -160,7 +160,15 @@
   function addMsg(who, text) {
     var div = document.createElement("div");
     div.className = "cbw-msg " + (who === "user" ? "cbw-user" : "cbw-bot");
-    div.textContent = text;
+    if (who === "user") {
+      div.textContent = text;
+    } else {
+      // Claude scrive i prezzi in **grassetto**: senza questa riga il visitatore
+      // legge gli asterischi (trovato registrando l'hero). esc() prima di tutto,
+      // così il testo del modello resta inerte e l'unico tag che entra è lo
+      // <strong> che generiamo qui.
+      div.innerHTML = esc(text).replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+    }
     msgs.appendChild(div);
     msgs.scrollTop = msgs.scrollHeight;
   }

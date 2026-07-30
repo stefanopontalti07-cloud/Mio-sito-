@@ -28,6 +28,12 @@
   filter: saturate(0.55) brightness(0.55) contrast(1.05);
 }
 
+/* Provato e scartato: su mobile object-fit:cover taglia il pannello della chat
+   sul bordo destro, e centrare l'inquadratura sul pannello (object-position: 69%)
+   lo mostra intero ma se lo porta sotto il titolone — testo su testo, che è
+   peggio di un bordo tagliato. Restare centrati: il titolo sta a sinistra sul
+   fondo scuro, il pannello resta a destra. */
+
 /* tinta blu + fusione col corpo pagina in basso */
 .shero__tint {
   position: absolute;
