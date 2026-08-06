@@ -183,6 +183,83 @@
 }
 .deed-list p { color: var(--ink-2); font-size: 0.97rem; margin: 0; }
 
+/* ---- prototipo gratuito ------------------------------------------------------------ */
+
+.proto {
+  padding: var(--space-3) clamp(1rem, 6vw, 5rem);
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+}
+.proto__inner {
+  max-width: 72rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: start;
+}
+@media (max-width: 820px) {
+  .proto__inner { grid-template-columns: 1fr; gap: var(--space-1); }
+}
+
+.proto__tag {
+  display: inline-block;
+  margin-bottom: 0.9rem;
+  background: var(--dawn);
+  color: var(--dawn-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.proto__title {
+  font-variation-settings: "wdth" 118;
+  font-weight: 800;
+  font-size: clamp(1.6rem, 3.5vw, 2.75rem);
+  letter-spacing: -0.015em;
+  margin-bottom: var(--space-1);
+}
+.proto p { color: var(--ink-2); margin-bottom: 0.9rem; }
+.proto p strong { color: var(--ink); }
+
+/* cosa mi serve: lista numerata */
+.proto__need {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: need;
+  display: grid;
+  gap: 0.9rem;
+}
+.proto__need li {
+  counter-increment: need;
+  border-top: 1px solid var(--line);
+  padding: 0.9rem 0 0 3rem;
+  position: relative;
+}
+.proto__need li::before {
+  content: counter(need);
+  position: absolute;
+  left: 0;
+  top: 0.9rem;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--dawn);
+  color: var(--dawn);
+  font-variation-settings: "wdth" 110;
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+.proto__need h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.25rem; }
+.proto__need p { color: var(--ink-2); font-size: 0.95rem; margin: 0; }
+
+.proto__actions { margin-top: var(--space-1); }
+
 /* ---- prezzi ---------------------------------------------------------------------- */
 
 .pricing {
@@ -199,6 +276,13 @@
   gap: var(--space-1);
   max-width: 72rem;
   align-items: start;
+}
+
+/* con 4 piani la fila da 4 sarebbe da 270px l'uno: troppo stretta per queste
+   liste. Tetto a 60rem così si assesta su 2×2 e le card restano leggibili. */
+.plans--4 {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  max-width: 60rem;
 }
 
 .plan {
