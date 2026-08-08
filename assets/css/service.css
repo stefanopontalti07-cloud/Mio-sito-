@@ -96,6 +96,67 @@
   margin-top: clamp(1.5rem, 4vh, 2.5rem);
 }
 
+/* ---- hero servizio su telefono --------------------------------------------
+   L'ancoraggio in basso è voluto e su desktop funziona. Su telefono no:
+   misurato a 390×844, il titolo partiva fra il 43% e il 57% dell'altezza
+   (Social media: più di mezzo schermo di video prima di leggere qualcosa) e
+   i bottoni stavano all'87%, dove la bolla del chatbot ne copriva un angolo
+   da 30×35 px — chi toccava lì apriva la chat invece dei prezzi.
+   Su telefono il blocco si centra, con un po' di zavorra sotto per tenerlo
+   alto: proporzionale all'altezza, così regge dai 640 ai 915 px.
+   Desktop invariato: l'hero resta cinematografico.                            */
+
+@media (max-width: 640px) {
+  .shero {
+    justify-content: center;
+    padding-top: 5.5rem;   /* header fisso: 71px + aria */
+    padding-bottom: calc(2.5rem + 14svh);
+  }
+  .shero__meta { gap: 0.4rem 1.25rem; }
+}
+
+/* Schermo basso (Android da 640, iPhone SE): il blocco da solo occupa già
+   quasi tutta l'altezza utile, quindi la zavorra sotto spingerebbe i bottoni
+   sul bordo. Qui si parte dall'alto e si stringe, invece di centrare. */
+@media (max-width: 640px) and (max-height: 700px) {
+  .shero {
+    justify-content: flex-start;
+    padding-top: 5.6rem;   /* i chip restavano a 9px dall'header */
+    padding-bottom: 2rem;
+  }
+  .shero__meta { margin-bottom: 0.75rem; font-size: 0.9rem; }
+  .shero__title { font-size: clamp(2rem, 8vw, 2.4rem); }
+  .shero__sub { margin-top: 0.75rem; font-size: 1rem; }
+  .shero__actions { margin-top: 1.25rem; }
+}
+
+/* Sotto i 600px di altezza (SE di prima generazione) i bottoni finivano
+   oltre il bordo: si stringe ancora, senza togliere niente. */
+@media (max-width: 640px) and (max-height: 600px) {
+  .shero { padding-top: 5.3rem; padding-bottom: 1.25rem; }
+  .shero__meta { margin-bottom: 0.5rem; }
+  .shero__sub { margin-top: 0.5rem; }
+  .shero__actions { margin-top: 0.9rem; }
+}
+
+/* Schermo stretto: impilati i due bottoni costano 118px di altezza, che su
+   uno schermo basso è la differenza fra vederli e non vederli. Affiancati,
+   mezza riga ciascuno, come sull'hero della home. */
+@media (max-width: 380px) {
+  .shero__actions { flex-wrap: nowrap; gap: 0.5rem; }
+  .shero__actions .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 0.6rem;
+    font-size: 0.9rem;
+    line-height: 1.25;
+    text-align: center;
+  }
+}
+
 /* ---- entrata blur-fade-up sfalsata ---------------------------------------- */
 
 @keyframes blurFadeUp {
