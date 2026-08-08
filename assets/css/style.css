@@ -57,6 +57,9 @@ body {
   font-size: clamp(1rem, 0.4vw + 0.9rem, 1.125rem);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  /* rete di sicurezza: una parola o un link lunghissimo non deve poter
+     allargare la pagina oltre lo schermo del telefono */
+  overflow-wrap: break-word;
 }
 
 ::selection { background: var(--dawn); color: var(--dawn-ink); }
@@ -314,6 +317,41 @@ a:focus-visible,
 @keyframes bob {
   0%, 100% { transform: translateY(0); opacity: 0.7; }
   50%      { transform: translateY(8px); opacity: 1; }
+}
+
+/* ---- hero su telefono ----------------------------------------------------
+   Due correzioni misurate su iPhone 14 (390×844):
+   1. i due bottoni si impilavano e il CTA finiva a y=470 (56% dello schermo).
+      Ora stanno affiancati, mezza riga ciascuno: se il testo non ci sta va a
+      capo dentro il bottone, ma restano sulla stessa riga fino a 320px.
+   2. place-content:center centrava nei 100svh pieni, ignorando che i primi
+      71px sono coperti dall'header fixed. Il padding-bottom maggiorato di
+      ~24svh sposta il blocco in alto di ~60px: il centro ottico torna dove
+      lo si guarda. Proporzionale all'altezza, così regge dal 640 al 915.        */
+
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 5rem;
+    padding-bottom: calc(5rem + 24svh);
+  }
+  .hero__claim { max-width: 34ch; }
+
+  .hero__actions {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    margin-top: var(--space-1);
+  }
+  .hero__actions .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 0.6rem;
+    font-size: 0.9rem;
+    line-height: 1.25;
+    text-align: center;
+  }
 }
 
 /* ---- marquee ------------------------------------------------------------ */

@@ -270,9 +270,11 @@
 .pricing__head { max-width: 72rem; margin-bottom: var(--space-2); }
 .pricing__head p { color: var(--ink-2); max-width: 60ch; }
 
+/* il min() serve sui telefoni piccoli: senza, la colonna resta larga 320px
+   anche su uno schermo da 320px e la card esce fuori insieme alla pagina */
 .plans {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
   gap: var(--space-1);
   max-width: 72rem;
   align-items: start;
@@ -281,7 +283,7 @@
 /* con 4 piani la fila da 4 sarebbe da 270px l'uno: troppo stretta per queste
    liste. Tetto a 60rem così si assesta su 2×2 e le card restano leggibili. */
 .plans--4 {
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   max-width: 60rem;
 }
 
@@ -395,10 +397,15 @@
   color: var(--dawn);
   white-space: nowrap;
 }
-.fee-strip__price small { display: block; font-size: 0.82rem; font-weight: 500; color: var(--ink-2); font-variation-settings: "wdth" 100; }
+/* il nowrap serve solo alla cifra: il <small> lo eredita e, quando la nota è
+   lunga (automazioni AI), diventa una riga da 530px che allarga TUTTA la pagina
+   a 574px su telefono — e con essa l'header fixed, che si porta l'hamburger
+   fuori schermo. La nota va a capo come qualunque testo normale. */
+.fee-strip__price small { display: block; white-space: normal; font-size: 0.82rem; font-weight: 500; color: var(--ink-2); font-variation-settings: "wdth" 100; }
 @media (max-width: 640px) {
   .fee-strip { grid-template-columns: 1fr; }
-  .fee-strip__price { text-align: left; }
+  /* su schermo stretto nemmeno la cifra resta blindata: meglio a capo che fuori */
+  .fee-strip__price { text-align: left; white-space: normal; }
 }
 
 .pricing__note {
