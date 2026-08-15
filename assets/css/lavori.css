@@ -1,0 +1,198 @@
+/* ==========================================================================
+   Pagina Lavori — la prova prima del racconto.
+   Regola della pagina: ogni affermazione qui sotto ha uno screenshot o un
+   controllo tecnico dietro. Niente percentuali inventate, niente "+300%".
+   ========================================================================== */
+
+/* ---- intestazione della pagina ------------------------------------------ */
+
+.lhero {
+  padding: calc(var(--space-3) + 4rem) clamp(1rem, 6vw, 5rem) var(--space-2);
+  max-width: 72rem;
+}
+.lhero__title {
+  font-variation-settings: "wdth" 125;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  font-size: clamp(2.25rem, 7vw, 5rem);
+}
+.lhero p {
+  margin-top: var(--space-1);
+  color: var(--ink-2);
+  font-size: 1.1em;
+}
+
+/* ---- barra dei numeri: solo cose contate, non stimate -------------------- */
+
+.tally {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--space-1);
+  margin: var(--space-2) clamp(1rem, 6vw, 5rem) 0;
+  max-width: 72rem;
+  padding-top: var(--space-1);
+  border-top: 1px solid var(--line);
+}
+.tally div { min-width: 0; }
+.tally dt {
+  font-variation-settings: "wdth" 125;
+  font-weight: 850;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+  color: var(--dawn);
+}
+.tally dd {
+  margin: 0.35rem 0 0;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
+
+/* ---- case study ---------------------------------------------------------- */
+
+.case {
+  padding: var(--space-3) clamp(1rem, 6vw, 5rem);
+  max-width: 78rem;
+}
+.case + .case { border-top: 1px solid var(--line); }
+
+.case__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  align-items: center;
+}
+/* il secondo caso ribalta: l'occhio non deve poter prevedere la pagina */
+.case--flip .case__shot { order: 2; }
+
+.case__tag {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sky);
+}
+.case__title {
+  font-variation-settings: "wdth" 112;
+  font-weight: 800;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  letter-spacing: -0.015em;
+  margin: 0.75rem 0 0.25rem;
+}
+.case__where { color: var(--ink-2); font-size: 0.95rem; }
+
+.case__body { margin-top: var(--space-1); }
+.case__body h3 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sky);
+  margin-top: var(--space-1);
+  margin-bottom: 0.4rem;
+}
+.case__body p { color: var(--ink-2); }
+
+.case__did {
+  list-style: none;
+  padding: 0;
+  margin-top: 0.4rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.case__did li {
+  position: relative;
+  padding-left: 1.6rem;
+  color: var(--ink-2);
+}
+.case__did li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0.7rem;
+  height: 1px;
+  background: var(--dawn);
+}
+.case__did strong { color: var(--ink); font-weight: 600; }
+
+.case__link {
+  display: inline-block;
+  margin-top: var(--space-1);
+}
+
+/* ---- lo scatto: schermo + telefono che lo scavalca ----------------------- */
+
+.shot {
+  position: relative;
+  padding-bottom: 3.5rem; /* spazio in cui sporge il telefono */
+}
+.shot__desk {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.shot__phone {
+  position: absolute;
+  right: 4%;
+  bottom: 0;
+  width: 22%;
+  min-width: 88px;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 18px 40px oklch(0.08 0.02 240 / 0.55);
+}
+
+/* ---- prototipi: griglia ------------------------------------------------- */
+
+.protos {
+  padding: var(--space-3) clamp(1rem, 6vw, 5rem);
+  max-width: 78rem;
+  border-top: 1px solid var(--line);
+}
+.protos__intro {
+  max-width: 60ch;
+  color: var(--ink-2);
+  margin-bottom: var(--space-2);
+}
+.protos__grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  gap: var(--space-2) var(--space-1);
+}
+
+/* .card vive in style.css: la stessa card sta in home e qui */
+.protos__grid .card h3 { margin-top: 0.9rem; }
+
+/* ---- nota onestà --------------------------------------------------------- */
+
+.honest {
+  margin: var(--space-2) clamp(1rem, 6vw, 5rem) 0;
+  max-width: 60rem;
+  padding: var(--space-1);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
+
+/* ---- telefono ------------------------------------------------------------ */
+
+@media (max-width: 860px) {
+  .case__grid { grid-template-columns: 1fr; gap: var(--space-1); }
+  .case--flip .case__shot { order: 0; }
+  .shot { padding-bottom: 2.5rem; }
+  .shot__phone { width: 26%; }
+}

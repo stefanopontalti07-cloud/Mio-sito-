@@ -523,26 +523,58 @@ a:focus-visible,
   list-style: none;
   padding: 0;
   display: grid;
-  gap: var(--space-1);
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: var(--space-2) var(--space-1);
 }
-.works__list li {
-  display: grid;
-  grid-template-columns: minmax(12rem, 1fr) 2fr;
-  gap: var(--space-1);
-  align-items: baseline;
-  padding: 1.1rem 0;
-  border-bottom: 1px solid var(--line);
+
+/* card con screenshot: usata qui e nella pagina Lavori.
+   Tre immagini valgono più di tre righe di testo — erano righe di testo. */
+.card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
 }
-.works__list h3 {
+.card__frame {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.card__frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.6s var(--ease-out);
+}
+.card:hover .card__frame img { transform: scale(1.035); }
+
+.card__kind {
+  display: block;
+  margin-top: 0.8rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sky);
+}
+.card h3 {
   font-variation-settings: "wdth" 112;
   font-weight: 750;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
+  margin-top: 0.25rem;
+  transition: color 0.3s var(--ease-out);
 }
-.works__list p { color: var(--ink-2); }
+.card:hover h3 { color: var(--dawn); }
+.card p { color: var(--ink-2); font-size: 0.95rem; margin-top: 0.2rem; }
+.card__go {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--sky);
+}
 
-@media (max-width: 700px) {
-  .works__list li { grid-template-columns: 1fr; gap: 0.25rem; }
-}
+.works__more { margin-top: var(--space-2); }
 
 /* ---- contatti -------------------------------------------------------------- */
 
