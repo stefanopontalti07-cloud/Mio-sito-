@@ -125,6 +125,54 @@
   margin-top: var(--space-1);
 }
 
+/* ---- tabella delle misure --------------------------------------------------
+   Numeri presi con lo stesso strumento prima e dopo. Se una riga non e'
+   migliorata resta in tabella lo stesso: una tabella che mostra solo le
+   righe buone non e' una misura, e' un volantino.                           */
+
+.misure {
+  width: 100%;
+  margin-top: var(--space-1);
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+.misure caption {
+  caption-side: bottom;
+  margin-top: 0.7rem;
+  color: var(--ink-2);
+  font-size: 0.82rem;
+  text-align: left;
+}
+.misure th,
+.misure td {
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+.misure thead th {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sky);
+}
+.misure th[scope="row"],
+.misure thead th:first-child {
+  text-align: left;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.misure td { color: var(--ink-2); width: 6.5rem; }
+.misure td strong { color: var(--dawn); font-weight: 700; }
+.misure tbody tr:last-child th,
+.misure tbody tr:last-child td { border-bottom: none; }
+
+@media (max-width: 420px) {
+  .misure { font-size: 0.88rem; }
+  .misure td { width: 5rem; }
+}
+
 /* ---- lo scatto: schermo + telefono che lo scavalca ----------------------- */
 
 .shot {
