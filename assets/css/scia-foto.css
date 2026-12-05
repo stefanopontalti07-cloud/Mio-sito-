@@ -1,0 +1,39 @@
+/* Scia di foto. Visto nel reel Instagram di tech.withjonah (24/09/2026, «10/10 niche websites
+   for vibe coders», effetto della raccolta Skiper UI), studiato sui fotogrammi e riscritto da
+   zero. Le foto nascono sotto il puntatore man mano che si muove; le ultime restano grandi una
+   sopra l'altra, le piu' vecchie si rimpiccioliscono in fretta e restano come coda di quadratini.
+   Da computer segue il mouse; dal telefono parte da sola quando il riquadro arriva sullo schermo
+   (e si puo' trascinare il dito di lato). Montaggio e opzioni: scia-foto.js. */
+
+.scia {
+  position: relative;
+  overflow: hidden;          /* la coda non deve allargare la pagina sul telefono */
+  isolation: isolate;
+  touch-action: pan-y;       /* in verticale la pagina scorre, di lato il dito disegna */
+}
+
+/* le foto stanno in uno strato tutto loro, sotto i testi del riquadro */
+.scia__strato {
+  position: absolute;
+  inset: 0;
+  z-index: 0;                /* contesto proprio: lo z-index delle foto resta qui dentro */
+  pointer-events: none;
+}
+.scia > :not(.scia__strato) {
+  position: relative;
+  z-index: 1;
+}
+
+.scia__foto {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  object-fit: cover;
+  border-radius: 4px;
+  outline: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+}

@@ -519,6 +519,35 @@ a:focus-visible,
   padding: var(--space-3) clamp(1rem, 6vw, 5rem);
   max-width: 72rem;
 }
+/* il riquadro della scia di foto: col bordo, il taglio delle foto ai lati si legge
+   come una finestra e non come un errore */
+.works__stage {
+  min-height: clamp(19rem, 60vh, 34rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--space-1) clamp(1rem, 3vw, 2rem);
+  margin-bottom: var(--space-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+/* le foto che scendono sfumano nel riquadro prima di arrivare al titolo */
+.works__stage::before {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  z-index: 1;
+  background: linear-gradient(to top, var(--surface) 35%, transparent);
+  pointer-events: none;
+}
+.works__stage .section-title { margin-bottom: 0; }
+.works__invito {
+  margin-top: 0.6rem;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
+
 .works__list {
   list-style: none;
   padding: 0;

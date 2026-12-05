@@ -30,7 +30,8 @@
   }
   </script>
   <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/scia-foto.css?v=1">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -178,7 +179,14 @@
 
     <!-- ============ LAVORI ============ -->
     <section class="works" id="lavori">
-      <h2 class="section-title" data-reveal>Ultimi progetti</h2>
+      <!-- scia di foto: gli screenshot dei siti seguono il mouse (catalogo siti/animazioni/scia-foto) -->
+      <div class="works__stage scia"
+           data-scia="assets/lavori/panorama.webp, assets/lavori/fiorincanto-mobile.webp, assets/lavori/il-ritratto.webp, assets/lavori/i-sapori-mobile.webp, assets/lavori/el-filo.webp, assets/lavori/panificio-cirilli-mobile.webp, assets/lavori/albrenta.webp, assets/lavori/panorama-mobile.webp, assets/lavori/fiorincanto.webp, assets/lavori/il-ritratto-mobile.webp, assets/lavori/i-sapori.webp, assets/lavori/el-filo-mobile.webp, assets/lavori/panificio-cirilli.webp, assets/lavori/albrenta-mobile.webp"
+           data-scia-telefono="assets/lavori/panorama-mobile.webp, assets/lavori/fiorincanto-mobile.webp, assets/lavori/il-ritratto-mobile.webp, assets/lavori/i-sapori-mobile.webp, assets/lavori/el-filo-mobile.webp, assets/lavori/panificio-cirilli-mobile.webp, assets/lavori/albrenta-mobile.webp">
+        <h2 class="section-title" data-reveal>Ultimi progetti</h2>
+        <p class="works__invito" data-scia-invito="mouse" hidden>Muovi il mouse qui sopra: sono siti che ho fatto io.</p>
+        <p class="works__invito" data-scia-invito="tocco" hidden>Tocca qui per rivederli: sono siti che ho fatto io.</p>
+      </div>
       <ul class="works__list">
         <li data-reveal>
           <a class="card" href="lavori.html#lavori">
@@ -246,6 +254,7 @@
   </footer>
 
   <script src="assets/js/main.js?v=2" defer></script>
+  <script src="assets/js/scia-foto.js?v=1" defer></script>
   <script src="assets/js/chatbot-widget.js"
           data-worker-url="https://stefanopontaltisito.stefanopontalti07.workers.dev"
           data-nome="Stefano Pontalti"
