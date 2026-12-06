@@ -1,7 +1,7 @@
 /* Anteprima video: passando col mouse su una riga (un servizio, un piatto, un lavoro) compare
    accanto al puntatore il video vero di quella cosa, e lo segue con un po' di ritardo e una
-   leggera inclinazione. Idea dal carosello Instagram mandato da Stefano il 5/12/2026, riscritta
-   da zero per stefanopontalti.com (righe di «Cosa faccio»).
+   leggera inclinazione. Nata il 6/12/2026 per le righe di «Cosa faccio» di stefanopontalti.com,
+   proposta guardando i post mandati da Stefano il 5/12. Scritta da zero.
    Solo con il mouse e su schermi larghi: dal telefono non c'e' il passaggio, e il video non si
    scarica nemmeno. Il video si scarica solo al primo passaggio su quella riga.
    Con prefers-reduced-motion: niente video ne' inseguimento, compare la copertina ferma.
