@@ -1,0 +1,33 @@
+/* Filo dei passi: in una sezione «come lavoro» (1, 2, 3) un filo unisce i numeri e si disegna
+   mentre si scorre la pagina; i numeri sono vuoti (solo il contorno) e si riempiono quando il
+   filo li raggiunge. Nato il 6/12/2026 per «Come lavoro» di stefanopontalti.com, sulla scia dei
+   post mandati da Stefano il 5/12. Il filo segue lo scorrimento, non il tempo: se torni su, si
+   ritira. Numeri in riga → filo orizzontale; numeri uno sotto l'altro → filo verticale (in
+   quel caso i numeri devono stare in una colonna a sinistra del testo, sennò il filo lo taglia).
+   Senza JS o con prefers-reduced-motion: numeri pieni e filo gia' completo (o assente).
+   Uso: ../README.md */
+
+.filo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.filo path { fill: none; stroke-linecap: round; }
+.filo__guida {
+  stroke: var(--filo-colore, currentColor);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 7;
+  opacity: 0.35;
+}
+.filo__inchiostro {
+  stroke: var(--filo-colore, currentColor);
+  stroke-width: 2.5;
+}
+.is-filo [data-filo-n] {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--filo-colore, currentColor);
+  transition: color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.is-filo [data-filo-n].is-acceso { color: var(--filo-colore, currentColor); }

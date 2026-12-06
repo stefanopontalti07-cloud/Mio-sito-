@@ -30,8 +30,10 @@
   }
   </script>
   <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
   <link rel="stylesheet" href="assets/css/scia-foto.css?v=1">
+  <link rel="stylesheet" href="assets/css/anteprima-video.css?v=1">
+  <link rel="stylesheet" href="assets/css/filo-passi.css?v=1">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -110,7 +112,8 @@
 
       <ul class="services__list">
         <li data-reveal>
-          <a class="service" href="servizi/siti-web.html">
+          <a class="service" href="servizi/siti-web.html"
+             data-anteprima="assets/video/siti-web.mp4" data-copertina="assets/video/siti-web-poster.jpg">
             <h3>Siti web</h3>
             <p>Su misura, veloci, pensati per far prenotare. Il menù si aggiorna da solo,
                le foto parlano, il telefono squilla.</p>
@@ -118,7 +121,8 @@
           </a>
         </li>
         <li data-reveal>
-          <a class="service" href="servizi/automazioni-ai.html">
+          <a class="service" href="servizi/automazioni-ai.html"
+             data-anteprima="assets/video/automazioni-ai.mp4" data-copertina="assets/video/automazioni-ai-poster.jpg">
             <h3>Automazioni AI</h3>
             <p>Un assistente che risponde sul sito, recensioni che ricevono risposta,
                un'AI che risponde al telefono. Lavorano mentre tu sei in cucina.</p>
@@ -126,7 +130,8 @@
           </a>
         </li>
         <li data-reveal>
-          <a class="service" href="servizi/google-business.html">
+          <a class="service" href="servizi/google-business.html"
+             data-anteprima="assets/video/google-business.mp4" data-copertina="assets/video/google-business-poster.jpg">
             <h3>Google Business</h3>
             <p>La scheda che compare quando cercano «ristorante vicino a me».
                Curata, aggiornata, con foto vere e orari giusti.</p>
@@ -134,11 +139,21 @@
           </a>
         </li>
         <li data-reveal>
-          <a class="service" href="servizi/social-media.html">
+          <a class="service" href="servizi/social-media.html"
+             data-anteprima="assets/video/social-media.mp4" data-copertina="assets/video/social-media-poster.jpg">
             <h3>Social media</h3>
-            <p>Tu fai le foto, i post li faccio io. Due o tre a settimana su
+            <p>Tu fai le foto, i post li faccio io. Fino a due a settimana su
                Facebook e Instagram, senza pensarci.</p>
             <span class="service__btn" aria-hidden="true">Scopri di più</span>
+          </a>
+        </li>
+        <li data-reveal>
+          <a class="service" href="#contatti">
+            <h3>Clip dai tuoi video</h3>
+            <p>Dai video lunghi, podcast e interviste su YouTube taglio i momenti migliori:
+               clip verticali coi sottotitoli, pronte per Shorts, Reels e TikTok.
+               Le prime le vedi prima di decidere.</p>
+            <span class="service__btn" aria-hidden="true">Scrivimi</span>
           </a>
         </li>
         <li data-reveal>
@@ -155,21 +170,21 @@
     <!-- ============ METODO ============ -->
     <section class="process" id="metodo">
       <h2 class="section-title" data-reveal>Come lavoro</h2>
-      <ol class="process__steps">
+      <ol class="process__steps" data-filo>
         <li data-reveal>
-          <span class="process__n" aria-hidden="true">1</span>
+          <span class="process__n" aria-hidden="true" data-filo-n>1</span>
           <h3>Parliamo</h3>
           <p>Mezz'ora, dal vivo o al telefono. Mi racconti l'attività, io ti dico
              cosa serve davvero, e cosa no.</p>
         </li>
         <li data-reveal>
-          <span class="process__n" aria-hidden="true">2</span>
+          <span class="process__n" aria-hidden="true" data-filo-n>2</span>
           <h3>Costruisco</h3>
           <p>In pochi giorni vedi qualcosa di concreto, non una presentazione.
              Correggiamo insieme finché è tuo.</p>
         </li>
         <li data-reveal>
-          <span class="process__n" aria-hidden="true">3</span>
+          <span class="process__n" aria-hidden="true" data-filo-n>3</span>
           <h3>Consegno — e resto</h3>
           <p>Sito online, ti mostro come funziona tutto, e rimango per
              aggiornamenti e manutenzione.</p>
@@ -181,8 +196,8 @@
     <section class="works" id="lavori">
       <!-- scia di foto: gli screenshot dei siti seguono il mouse (catalogo siti/animazioni/scia-foto) -->
       <div class="works__stage scia"
-           data-scia="assets/lavori/panorama.webp, assets/lavori/fiorincanto-mobile.webp, assets/lavori/il-ritratto.webp, assets/lavori/i-sapori-mobile.webp, assets/lavori/el-filo.webp, assets/lavori/panificio-cirilli-mobile.webp, assets/lavori/albrenta.webp, assets/lavori/panorama-mobile.webp, assets/lavori/fiorincanto.webp, assets/lavori/il-ritratto-mobile.webp, assets/lavori/i-sapori.webp, assets/lavori/el-filo-mobile.webp, assets/lavori/panificio-cirilli.webp, assets/lavori/albrenta-mobile.webp"
-           data-scia-telefono="assets/lavori/panorama-mobile.webp, assets/lavori/fiorincanto-mobile.webp, assets/lavori/il-ritratto-mobile.webp, assets/lavori/i-sapori-mobile.webp, assets/lavori/el-filo-mobile.webp, assets/lavori/panificio-cirilli-mobile.webp, assets/lavori/albrenta-mobile.webp">
+           data-scia="assets/lavori/valeroad.webp, assets/lavori/panorama.webp, assets/lavori/fiorincanto-mobile.webp, assets/lavori/il-ritratto.webp, assets/lavori/i-sapori-mobile.webp, assets/lavori/el-filo.webp, assets/lavori/panificio-cirilli-mobile.webp, assets/lavori/albrenta.webp, assets/lavori/panorama-mobile.webp, assets/lavori/fiorincanto.webp, assets/lavori/il-ritratto-mobile.webp, assets/lavori/i-sapori.webp, assets/lavori/el-filo-mobile.webp, assets/lavori/panificio-cirilli.webp, assets/lavori/albrenta-mobile.webp, assets/lavori/valeroad-mobile.webp"
+           data-scia-telefono="assets/lavori/valeroad-mobile.webp, assets/lavori/panorama-mobile.webp, assets/lavori/fiorincanto-mobile.webp, assets/lavori/il-ritratto-mobile.webp, assets/lavori/i-sapori-mobile.webp, assets/lavori/el-filo-mobile.webp, assets/lavori/panificio-cirilli-mobile.webp, assets/lavori/albrenta-mobile.webp">
         <h2 class="section-title" data-reveal>Ultimi progetti</h2>
         <p class="works__invito" data-scia-invito="mouse" hidden>Muovi il mouse qui sopra: sono siti che ho fatto io.</p>
         <p class="works__invito" data-scia-invito="tocco" hidden>Tocca qui per rivederli: sono siti che ho fatto io.</p>
@@ -213,15 +228,15 @@
           </a>
         </li>
         <li data-reveal>
-          <a class="card" href="lavori.html#lavori">
+          <a class="card" href="lavori.html#valeroad">
             <span class="card__frame">
-              <img src="assets/lavori/il-ritratto.webp" width="1200" height="750" loading="lazy"
-                   alt="Prototipo del sito del ristorante Il Ritratto ad Arco.">
+              <img src="assets/lavori/valeroad.webp" width="1200" height="750" loading="lazy"
+                   alt="Home del sito Valeroad, soccorso stradale a Villa Lagarina, con i bottoni Chiama ora e Mandami la posizione.">
             </span>
-            <span class="card__kind">Prototipo</span>
-            <h3>Il Ritratto</h3>
-            <p>Ristorante ad Arco. Costruito prima di firmare, per farlo vedere invece di raccontarlo.</p>
-            <span class="card__go">Vedi tutti i lavori →</span>
+            <span class="card__kind">Cliente</span>
+            <h3>Valeroad</h3>
+            <p>Sito da zero per il soccorso stradale: un tasto e la posizione arriva su WhatsApp.</p>
+            <span class="card__go">Vedi cosa ho fatto →</span>
           </a>
         </li>
       </ul>
@@ -255,6 +270,8 @@
 
   <script src="assets/js/main.js?v=2" defer></script>
   <script src="assets/js/scia-foto.js?v=1" defer></script>
+  <script src="assets/js/anteprima-video.js?v=1" defer></script>
+  <script src="assets/js/filo-passi.js?v=1" defer></script>
   <script src="assets/js/chatbot-widget.js"
           data-worker-url="https://stefanopontaltisito.stefanopontalti07.workers.dev"
           data-nome="Stefano Pontalti"

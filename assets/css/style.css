@@ -486,15 +486,18 @@ a:focus-visible,
 /* ---- processo: sequenza reale → numeri legittimi -------------------------- */
 
 .process {
+  position: relative;
   padding: var(--space-3) clamp(1rem, 6vw, 5rem);
   background: var(--surface);
   border-block: 1px solid var(--line);
+  --filo-colore: var(--dawn);   /* il filo che unisce 1-2-3 (assets/js/filo-passi.js) */
 }
+/* sempre tre in riga o tre in colonna: con 2+1 il filo non saprebbe dove andare */
 .process__steps {
   list-style: none;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2);
   max-width: 72rem;
 }
@@ -512,6 +515,19 @@ a:focus-visible,
   margin: 0.5rem 0 0.4rem;
 }
 .process__steps p { color: var(--ink-2); }
+
+/* in colonna il numero sta a sinistra del testo: il filo scende tra i numeri senza tagliare le righe */
+@media (max-width: 760px) {
+  .process__steps { grid-template-columns: 1fr; }
+  .process__steps li {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    column-gap: 0.75rem;
+    align-items: start;
+  }
+  .process__n { grid-row: 1 / span 2; font-size: 3.25rem; text-align: center; }
+  .process__steps h3 { margin-top: 0.3rem; }
+}
 
 /* ---- lavori --------------------------------------------------------------- */
 
