@@ -1,0 +1,40 @@
+/* Nome a strati: una parola grande che cambia lettera per lettera. Ogni lettera si schiaccia
+   verso il basso e la nuova risale, con due copie colorate che la precedono in salita e la
+   seguono in discesa: per un attimo si vedono le strisce sopra la lettera.
+   Nata l'8/12/2026 dal reel Instagram di @tech.withjonah (24/09/2026, raccolta Skiper UI, le
+   scritte gialle PAPPI / SIRA / KOKA), mandato da Stefano il 5/12. Studiata sui fotogrammi a
+   30 al secondo e scritta da zero. Montaggio e opzioni: nome-strati.js. Uso: ../README.md
+   Colori: --strati-colore (la lettera), --strati-1 e --strati-2 (le due strisce). */
+
+.strati {
+  --strati-colore: #f5b83d;
+  --strati-1: #ef7a2a;
+  --strati-2: #d93a26;
+  margin: 0;
+  font-weight: 900;
+  font-stretch: 62%;
+  font-variation-settings: "wdth" 62;
+  text-transform: uppercase;
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: var(--strati-colore);
+  min-height: 0.88em;              /* niente salto quando la parola arriva */
+}
+.strati__l {
+  position: relative;
+  display: inline-block;
+}
+.strati__s {
+  display: block;
+  transform-origin: 50% 100%;
+}
+.strati__s--1,
+.strati__s--2 {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}
+.strati__s--1 { color: var(--strati-1); }
+.strati__s--2 { color: var(--strati-2); }
+.strati__s--0 { position: relative; }   /* davanti alle strisce, e da' la larghezza */

@@ -30,10 +30,12 @@
   }
   </script>
   <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
   <link rel="stylesheet" href="assets/css/scia-foto.css?v=1">
   <link rel="stylesheet" href="assets/css/anteprima-video.css?v=1">
   <link rel="stylesheet" href="assets/css/filo-passi.css?v=1">
+  <link rel="stylesheet" href="assets/css/nome-strati.css?v=1">
+  <link rel="stylesheet" href="assets/css/foglio-piega.css?v=1">
   <script>document.documentElement.classList.add('js');</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3dbd697105184836addf6b548c126cdd"}'></script><!-- End Cloudflare Web Analytics --></head>
 <body>
@@ -198,6 +200,9 @@
       <div class="works__stage scia"
            data-scia="assets/lavori/valeroad.webp, assets/lavori/panorama.webp, assets/lavori/fiorincanto-mobile.webp, assets/lavori/il-ritratto.webp, assets/lavori/i-sapori-mobile.webp, assets/lavori/el-filo.webp, assets/lavori/panificio-cirilli-mobile.webp, assets/lavori/albrenta.webp, assets/lavori/panorama-mobile.webp, assets/lavori/fiorincanto.webp, assets/lavori/il-ritratto-mobile.webp, assets/lavori/i-sapori.webp, assets/lavori/el-filo-mobile.webp, assets/lavori/panificio-cirilli.webp, assets/lavori/albrenta-mobile.webp, assets/lavori/valeroad-mobile.webp"
            data-scia-telefono="assets/lavori/valeroad-mobile.webp, assets/lavori/panorama-mobile.webp, assets/lavori/fiorincanto-mobile.webp, assets/lavori/il-ritratto-mobile.webp, assets/lavori/i-sapori-mobile.webp, assets/lavori/el-filo-mobile.webp, assets/lavori/panificio-cirilli-mobile.webp, assets/lavori/albrenta-mobile.webp">
+        <!-- nome a strati: scrive di che sito e' la foto appena nata (catalogo siti/animazioni/nome-strati) -->
+        <p class="works__nome strati" aria-hidden="true"
+           data-strati-scia="valeroad=Valeroad, panorama=Panorama, fiorincanto=Fiori Incanto, il-ritratto=Il Ritratto, i-sapori=I Sapori, el-filo=El Filò, panificio-cirilli=Cirilli, albrenta=Albrenta"></p>
         <h2 class="section-title" data-reveal>Ultimi progetti</h2>
         <p class="works__invito" data-scia-invito="mouse" hidden>Muovi il mouse qui sopra: sono siti che ho fatto io.</p>
         <p class="works__invito" data-scia-invito="tocco" hidden>Tocca qui per rivederli: sono siti che ho fatto io.</p>
@@ -205,9 +210,10 @@
       <ul class="works__list">
         <li data-reveal>
           <a class="card" href="lavori.html#lavori">
-            <span class="card__frame">
+            <span class="card__frame piega" data-piega>
               <img src="assets/lavori/panorama.webp" width="1200" height="750" loading="lazy"
                    alt="Home del sito del Ristorante Panorama, con il lago di Caldonazzo al tramonto.">
+              <span class="card__tel" aria-hidden="true"><img src="assets/lavori/panorama-mobile.webp" width="420" height="909" loading="lazy" alt=""></span>
             </span>
             <span class="card__kind">Cliente</span>
             <h3>Ristorante Panorama</h3>
@@ -217,9 +223,10 @@
         </li>
         <li data-reveal>
           <a class="card" href="lavori.html#lavori">
-            <span class="card__frame">
+            <span class="card__frame piega" data-piega>
               <img src="assets/lavori/fiorincanto.webp" width="1200" height="750" loading="lazy"
                    alt="Home del sito Fiori Incanto, con la bottega piena di composizioni floreali.">
+              <span class="card__tel" aria-hidden="true"><img src="assets/lavori/fiorincanto-mobile.webp" width="420" height="909" loading="lazy" alt=""></span>
             </span>
             <span class="card__kind">Cliente</span>
             <h3>Fiori Incanto</h3>
@@ -229,9 +236,10 @@
         </li>
         <li data-reveal>
           <a class="card" href="lavori.html#valeroad">
-            <span class="card__frame">
+            <span class="card__frame piega" data-piega>
               <img src="assets/lavori/valeroad.webp" width="1200" height="750" loading="lazy"
                    alt="Home del sito Valeroad, soccorso stradale a Villa Lagarina, con i bottoni Chiama ora e Mandami la posizione.">
+              <span class="card__tel" aria-hidden="true"><img src="assets/lavori/valeroad-mobile.webp" width="420" height="909" loading="lazy" alt=""></span>
             </span>
             <span class="card__kind">Cliente</span>
             <h3>Valeroad</h3>
@@ -269,9 +277,11 @@
   </footer>
 
   <script src="assets/js/main.js?v=2" defer></script>
-  <script src="assets/js/scia-foto.js?v=1" defer></script>
+  <script src="assets/js/nome-strati.js?v=1" defer></script>
+  <script src="assets/js/scia-foto.js?v=2" defer></script>
   <script src="assets/js/anteprima-video.js?v=1" defer></script>
   <script src="assets/js/filo-passi.js?v=1" defer></script>
+  <script src="assets/js/foglio-piega.js?v=1" defer></script>
   <script src="assets/js/chatbot-widget.js"
           data-worker-url="https://stefanopontaltisito.stefanopontalti07.workers.dev"
           data-nome="Stefano Pontalti"

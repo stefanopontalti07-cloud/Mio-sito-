@@ -1,0 +1,22 @@
+/* Foglio che si piega: dentro un riquadro ci sono due (o piu') facce; quella nuova sale dal
+   bordo in basso come un lembo di carta che si alza verso chi guarda, prima chiarissima e poi
+   normale, e copre quella di prima. Nata l'8/12/2026 dal reel Instagram di @tech.withjonah
+   (24/09/2026, raccolta Skiper UI, i ritratti in bianco e nero e la copertina «R»), mandato da
+   Stefano il 5/12. Studiata sui fotogrammi a 30 al secondo e scritta da zero.
+   Senza JavaScript si vede solo la prima faccia. Montaggio e opzioni: foglio-piega.js.
+   Uso: ../README.md */
+
+.piega {
+  position: relative;
+  overflow: hidden;
+}
+.piega > :first-child { position: relative; }   /* da' la misura, e lo z-index le vale */
+.piega > :not(:first-child) {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+.piega > * {
+  transform-origin: 50% 100%;
+  backface-visibility: hidden;
+}

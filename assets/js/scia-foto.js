@@ -10,6 +10,8 @@
    Le foto si scaricano solo quando il riquadro e' a 600 px dallo schermo. Gli inviti restano
    nascosti se lo script non parte. Con prefers-reduced-motion niente scia: cinque foto ferme a
    ventaglio. window.Scia.giro(box) rifa' il giro automatico (serve alla demo).
+   A ogni foto nuova il riquadro manda l'evento 'scia:foto' (detail.src): lo usa il nome a
+   strati (../nome-strati) per scrivere di che sito e' la foto.
 
    Le foto stanno in uno strato sotto i testi del riquadro: il titolo resta leggibile.
    Numeri dai fotogrammi del reel: una foto ogni ~27% del suo lato (si sovrappongono), 5 grandi
@@ -66,6 +68,7 @@
                                { duration: 160, easing: 'ease-out' });
       grandi.push({ el, pos });
       if (grandi.length > RESTANO) spingi(grandi.shift());
+      box.dispatchEvent(new CustomEvent('scia:foto', { detail: { src: im.src } }));
     }
 
     // la foto spinta via: cala in fretta, poi resta piccola un attimo e sparisce
